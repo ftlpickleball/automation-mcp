@@ -278,7 +278,7 @@ server.addTool({
       const keyConsts: any[] = keyNames.map((name) => {
         const keyName = name === "Command" ? "LeftSuper" : name;
         const keyConst = (Key as any)[keyName];
-        if (!keyConst) throw new Error(`Unknown key: ${name}`);
+        if (keyConst === undefined) throw new Error(`Unknown key: ${name}`);
         return keyConst;
       });
       // Press and release the key combination
@@ -314,7 +314,7 @@ server.addTool({
     const keyConsts: any[] = keyNames.map((name) => {
       const keyName = name === "Command" ? "LeftSuper" : name;
       const keyConst = (Key as any)[keyName];
-      if (!keyConst) throw new Error(`Unknown key: ${name}`);
+      if (keyConst === undefined) throw new Error(`Unknown key: ${name}`);
       return keyConst;
     });
 
